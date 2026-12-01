@@ -30,7 +30,7 @@ namespace SmartHomeController
             return File.Exists(filepath);
         }
 
-        public void Load()
+        public List<SmartDevice> Load()
         {
             List<SmartDevice> devices = new List<SmartDevice>();
             string[] lines = File.ReadAllLines(filepath);
@@ -40,9 +40,7 @@ namespace SmartHomeController
                 
                 devices.Add(FromCSV(line));
             }
-
-
-
+            return devices;
         }
 
         private SmartDevice FromCSV(string line)
